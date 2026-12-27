@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZRAWVIBE // Official Portal</title>
+  <meta name="description" content="ZRAWVIBE official site — cinematic dark-amber & liquid-gold audiovisual experience, releases, contact, and verified channels." />
+  <meta name="keywords" content="Zrawvibe, zrawvibe official, music, audiovisual, creator, studio, zrawvibe@gmail.com" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="ZRAWVIBE // Official Portal" />
+  <meta property="og:description" content="Raw sound. Sculpted light. Official portal for Zrawvibe." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Zrawvibe",
+    "alternateName": "zrawvibe",
+    "email": "mailto:zrawvibe@gmail.com",
+    "description": "Independent audio and visual creator known as Zrawvibe.",
+    "sameAs": [
+      "https://www.youtube.com/@zrawvibe",
+      "https://soundcloud.com/zrawvibe",
+      "https://www.tiktok.com/@zrawvibe",
+      "https://www.instagram.com/zrawvibe",
+      "https://github.com/zrawvibe"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080607;
+      --surface: rgba(20, 14, 15, 0.62);
+      --line: rgba(255, 224, 185, 0.14);
+      --text: #fbf6ee;
+      --muted: #b8a99a;
+      --accent: #ff6b2b;
+      --accent-2: #f6c453;
+      --accent-3: #e11d48;
+      --glow: rgba(255, 107, 43, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.6s ease;
+    }
+
+    /* Scroll progress bar */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    /* Fullscreen Fluid / Aurora Canvas */
+    #cosmos {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, transparent 32%, rgba(0, 0, 0, 0.78) 100%);
+    }
+
+    .spotlight {
+      position: fixed;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, var(--glow) 0%, rgba(246, 196, 83, 0.08) 32%, transparent 68%);
+      mix-blend-mode: screen;
+      transition: background 0.5s ease;
+    }
+
+    /* === CINEMATIC CURTAIN INTRO === */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #060405;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.85s cubic-bezier(0.77, 0, 0.18, 1), visibility 0.85s ease;
+    }
+    .intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .curtain {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #050304;
+      z-index: 1;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.18, 1);
+    }
+    .curtain.top { top: 0; border-bottom: 1px solid rgba(255, 196, 120, 0.18); }
+    .curtain.bottom { bottom: 0; border-top: 1px solid rgba(255, 196, 120, 0.18); }
+    .intro.open .curtain.top { transform: translateY(-102%); }
+    .intro.open .curtain.bottom { transform: translateY(102%); }
+
+    .intro-stage {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 24px;
+      transition: transform 0.7s ease, opacity 0.5s ease;
+    }
+    .intro.open .intro-stage { transform: scale(1.1); opacity: 0; }
+    .intro-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.15s forwards;
+    }
+    .intro-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.6rem, 8.5vw, 6rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fbf6ee 0%, var(--accent-2) 45%, var(--accent) 85%, #fbf6ee 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: letterReveal 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, shine 3.2s linear infinite;
+    }
+    @keyframes letterReveal {
+      from { letter-spacing: 0.48em; opacity: 0; filter: blur(12px); }
+      to { letter-spacing: 0.14em; opacity: 1; filter: blur(0); }
+    }
+    @keyframes shine { to { background-position: 220% center; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .intro-progress {
+      width: 240px;
+      height: 2px;
+      margin: 24px auto 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .intro-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px var(--accent);
+      transition: width 0.08s linear;
+    }
+    .intro-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+    .intro-skip {
+      position: absolute;
+      bottom: 28px;
+      z-index: 3;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .intro-skip:hover { color: var(--text); border-color: var(--accent-2); }
+
+    /* === TOPBAR === */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px);
+      background: rgba(8, 6, 7, 0.68);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .ember {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 0 14px var(--accent);
+      animation: emberPulse 2s infinite ease-in-out;
+    }
+    @keyframes emberPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.85rem;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav a:hover { color: var(--accent-2); }
+
+    .themes {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .theme-btn:hover,
+    .theme-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.09);
+    }
+
+    /* Layout */
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* === HERO (NEVER WRAPS ZRAWVIBE) === */
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.62fr);
+      gap: 40px;
+      align-items: center;
+      padding: 56px 0;
+    }
+    .hero-left { min-width: 0; }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 16px;
+    }
+
+    /* Sleek single-line kinetic title */
+    .hero-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.4rem, 5.4vw, 4.9rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      gap: 0.01em;
+      background: linear-gradient(155deg, #fffaf2 10%, var(--accent-2) 55%, var(--accent) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 16px 36px var(--glow));
+    }
+    .hero-title span {
+      display: inline-block;
+      transition: transform 0.22s cubic-bezier(.2,.8,.2,1);
+      cursor: default;
+    }
+    .hero-title span:hover {
+      transform: translateY(-8px) scale(1.06);
+    }
+
+    .hero-subline {
+      margin-top: 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      opacity: 0.9;
+    }
+    .hero-copy {
+      margin-top: 18px;
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #120b07;
+      border: none;
+      box-shadow: 0 12px 34px var(--glow);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      backdrop-filter: blur(18px);
+    }
+    .btn-outline:hover { border-color: var(--accent-2); }
+
+    /* Glass Panels */
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(26px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease-out;
+    }
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 224, 185, 0.09) 0%, transparent 48%);
+      pointer-events: none;
+    }
+    .panel:hover {
+      border-color: rgba(246, 196, 83, 0.48);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+    .panel-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .panel h2 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .panel p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* Solar Flare Orb */
+    .orb-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 185px;
+      margin-top: 16px;
+      position: relative;
+    }
+    .orb {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff4dc, var(--accent-2) 32%, var(--accent) 68%, var(--accent-3) 100%);
+      box-shadow: 0 0 56px var(--glow), inset 0 0 26px rgba(255,255,255,0.45);
+      animation: floatOrb 4.8s ease-in-out infinite;
+    }
+    .ring {
+      position: absolute;
+      width: 162px;
+      height: 162px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 196, 83, 0.45);
+      animation: spinRing 9s linear infinite;
+      transform: rotateX(68deg);
+    }
+    .ring.r2 {
+      width: 202px;
+      height: 202px;
+      border-color: rgba(255, 107, 43, 0.35);
+      animation: spinRing 13s linear infinite reverse;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.06); }
+    }
+    @keyframes spinRing {
+      from { transform: rotateX(68deg) rotateZ(0deg); }
+      to { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+
+    /* Marquee */
+    .marquee {
+      margin: 12px 0 56px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 15px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      background: rgba(8, 6, 7, 0.45);
+      backdrop-filter: blur(12px);
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 48px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      animation: scroll 22s linear infinite;
+    }
+    .marquee-track strong { color: var(--accent-2); }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Bento */
+    .section { padding: 26px 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .c4 { grid-column: span 4; }
+    .c6 { grid-column: span 6; }
+    .c7 { grid-column: span 7; }
+    .c5 { grid-column: span 5; }
+    .c8 { grid-column: span 8; }
+    .c12 { grid-column: span 12; }
+
+    /* Social Links */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255, 224, 185, 0.03);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .link-card:hover {
+      background: rgba(255, 107, 43, 0.12);
+      border-color: var(--accent-2);
+      transform: translateY(-3px);
+    }
+    .link-card small {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 3px;
+    }
+
+    /* Contact Form & Copy */
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--line);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+    }
+    .copy-btn {
+      background: rgba(255, 224, 185, 0.1);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent-2); color: #120b07; border-color: var(--accent-2); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .input, .textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input:focus, .textarea:focus { border-color: var(--accent-2); }
+    .textarea { grid-column: span 2; min-height: 92px; resize: vertical; }
+    .form-row {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .form-note {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--accent-2);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      background: rgba(16, 12, 13, 0.92);
+      border: 1px solid var(--accent-2);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.35s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      margin-top: 64px;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--accent-2); text-decoration: none; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 44px; }
+      .hero-title { font-size: clamp(2.2rem, 11vw, 3.6rem); }
+      .c4, .c5, .c6, .c7, .c8 { grid-column: span 12; }
+      .nav { display: none; }
+      .spotlight { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .textarea, .form-row { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <div class="intro" id="intro">
+    <div class="curtain top"></div>
+    <div class="curtain bottom"></div>
+    <div class="intro-stage">
+      <div class="intro-kicker">Audio • Visual • Atmosphere</div>
+      <div class="intro-title">Zrawvibe</div>
+      <div class="intro-progress"><div class="intro-bar" id="introBar"></div></div>
+      <div class="intro-meta" id="introPct">00% // INITIALIZING</div>
+    </div>
+    <button class="intro-skip" type="button" id="skipBtn">Skip Intro</button>
+  </div>
+
+  <canvas id="cosmos"></canvas>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="spotlight" id="spotlight"></div>
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="ember"></span>
+        ZRAWVIBE
+      </a>
+      <nav class="nav">
+        <a href="#releases">Releases</a>
+        <a href="#channels">Channels</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="themes" aria-label="Theme switcher">
+        <button class="theme-btn active" onclick="setTheme('solar', this)">SOLAR</button>
+        <button class="theme-btn" onclick="setTheme('arctic', this)">ARCTIC</button>
+        <button class="theme-btn" onclick="setTheme('crimson', this)">CRIMSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">Official Portal // Edition 2026</div>
+        <h1 class="hero-title" aria-label="Zrawvibe">
+          <span>Z</span><span>R</span><span>A</span><span>W</span><span>V</span><span>I</span><span>B</span><span>E</span>
+        </h1>
+        <div class="hero-subline">Raw Sound • Sculpted Light • Verified Hub</div>
+        <p class="hero-copy">
+          Independent audiovisual portal for <strong>Zrawvibe</strong>. Hover the title letters,
+          switch the atmosphere, trigger a pulse, or reach out directly at <strong>zrawvibe@gmail.com</strong>.
+        </p>
+        <div class="actions">
+          <a href="#channels" class="btn btn-primary">Explore Channels ↗</a>
+          <a href="#contact" class="btn btn-outline">Contact Mail</a>
+          <button class="btn btn-outline" type="button" id="pulseBtn">✦ Trigger Pulse</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-tag">
+          <span>Solar Core</span>
+          <span>Live 3D</span>
+        </div>
+        <h2>Atmosphere Engine</h2>
+        <p>Fluid ember particles, orbital glass rings, and film-grain lighting reacting to your cursor.</p>
+        <div class="orb-wrap" aria-hidden="true">
+          <div class="ring r2"></div>
+          <div class="ring"></div>
+          <div class="orb"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span><strong>ZRAWVIBE</strong> // OFFICIAL PORTAL</span>
+        <span>CONTACT: zrawvibe@gmail.com</span>
+        <span><strong>@ZRAWVIBE</strong> // AUDIO &amp; VISUALS</span>
+        <span>SOLAR • ARCTIC • CRIMSON</span>
+        <span><strong>ZRAWVIBE</strong> // OFFICIAL PORTAL</span>
+        <span>CONTACT: zrawvibe@gmail.com</span>
+        <span><strong>@ZRAWVIBE</strong> // AUDIO &amp; VISUALS</span>
+        <span>SOLAR • ARCTIC • CRIMSON</span>
+      </div>
+    </div>
+
+    <section id="releases" class="section reveal">
+      <div class="grid">
+        <div class="panel c6">
+          <div class="panel-tag"><span>01 // Audio</span><span>Featured</span></div>
+          <h2>Latest Release</h2>
+          <p>Replace this block with your newest Suno, SoundCloud, or YouTube track link whenever you drop new music.</p>
+        </div>
+        <div class="panel c6">
+          <div class="panel-tag"><span>02 // Visuals</span><span>Archive</span></div>
+          <h2>Motion &amp; Edits</h2>
+          <p>Add previews, cover art, or visual loops created under the official Zrawvibe name.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels" class="section reveal">
+      <div class="panel c12">
+        <div class="panel-tag"><span>Verified Links</span><span>Update URLs before publish</span></div>
+        <h2>Official Channels</h2>
+        <div class="links-grid">
+          <a class="link-card" href="https://www.youtube.com/@zrawvibe" target="_blank" rel="noopener">
+            <div>YouTube<small>@zrawvibe</small></div><span>↗</span>
+          </a>
+          <a class="link-card" href="https://soundcloud.com/zrawvibe" target="_blank" rel="noopener">
+            <div>SoundCloud<small>/zrawvibe</small></div><span>↗</span>
+          </a>
+          <a class="link-card" href="https://www.tiktok.com/@zrawvibe" target="_blank" rel="noopener">
+            <div>TikTok<small>@zrawvibe</small></div><span>↗</span>
+          </a>
+          <a class="link-card" href="https://www.instagram.com/zrawvibe" target="_blank" rel="noopener">
+            <div>Instagram<small>@zrawvibe</small></div><span>↗</span>
+          </a>
+          <a class="link-card" href="https://github.com/zrawvibe" target="_blank" rel="noopener">
+            <div>GitHub<small>/zrawvibe</small></div><span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <div class="grid">
+        <div class="panel c7">
+          <div class="panel-tag"><span>Direct Message</span><span>Opens Mail Client</span></div>
+          <h2>Send a Note to Zrawvibe</h2>
+          <p>Fill out your message below and it opens your email app pre-addressed to <strong>zrawvibe@gmail.com</strong>.</p>
+          <form class="form-grid" onsubmit="sendMail(event)">
+            <input class="input" type="text" id="senderName" placeholder="Your name / handle" required />
+            <input class="input" type="text" id="subject" placeholder="Topic (music, edit, info)" required />
+            <textarea class="textarea" id="message" placeholder="Write your message..." required></textarea>
+            <div class="form-row">
+              <span class="form-note" id="formStatus">To: zrawvibe@gmail.com</span>
+              <button class="btn btn-primary" type="submit">Send Email ↗</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel c5">
+          <div class="panel-tag"><span>Identity &amp; Press</span><span>Verified</span></div>
+          <h2>Direct Contact</h2>
+          <p>Official email and portal address for Zrawvibe.</p>
+          <div class="copy-box">
+            <a href="mailto:zrawvibe@gmail.com" style="color: var(--accent-2); text-decoration: none;">zrawvibe@gmail.com</a>
+            <button class="copy-btn" type="button" onclick="copyText('zrawvibe@gmail.com', 'Email copied')">Copy</button>
+          </div>
+          <div class="copy-box">
+            <span id="domainText">zrawvibe.github.io</span>
+            <button class="copy-btn" type="button" onclick="copyText('zrawvibe.github.io', 'Portal link copied')">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 ZRAWVIBE</span>
+      <span><a href="mailto:zrawvibe@gmail.com">zrawvibe@gmail.com</a></span>
+    </footer>
+  </main>
+
+  <script>
+    // Scroll progress bar
+    const scrollBar = document.getElementById("scrollBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+    });
+
+    // Intro
+    const intro = document.getElementById("intro");
+    const introBar = document.getElementById("introBar");
+    const introPct = document.getElementById("introPct");
+    const skipBtn = document.getElementById("skipBtn");
+    let pct = 0, introClosed = false;
+
+    function closeIntro() {
+      if (introClosed) return;
+      introClosed = true;
+      intro.classList.add("open");
+      setTimeout(() => intro.classList.add("done"), 1000);
+    }
+
+    const introTimer = setInterval(() => {
+      pct += Math.floor(Math.random() * 8) + 6;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(introTimer);
+        introBar.style.width = "100%";
+        introPct.textContent = "100% // READY";
+        setTimeout(closeIntro, 280);
+        return;
+      }
+      introBar.style.width = pct + "%";
+      introPct.textContent = `${String(pct).padStart(2, "0")}% // LOADING ATMOSPHERE`;
+    }, 55);
+    skipBtn.addEventListener("click", () => { clearInterval(introTimer); closeIntro(); });
+
+    // Themes
+    const THEMES = {
+      solar: { bg: "#080607", accent: "#ff6b2b", accent2: "#f6c453", accent3: "#e11d48", glow: "rgba(255,107,43,0.28)", particles: ["#ff6b2b","#f6c453","#ffe4b5","#e11d48"] },
+      arctic: { bg: "#04080f", accent: "#38bdf8", accent2: "#e0f2fe", accent3: "#6366f1", glow: "rgba(56,189,248,0.26)", particles: ["#38bdf8","#bae6fd","#818cf8","#ffffff"] },
+      crimson: { bg: "#0a0406", accent: "#ff1e56", accent2: "#ffac41", accent3: "#9d174d", glow: "rgba(255,30,86,0.28)", particles: ["#ff1e56","#ffac41","#f472b6","#ffe4e6"] }
+    };
+    let currentColors = THEMES.solar.particles;
+    function setTheme(name, btn) {
+      const t = THEMES[name];
+      document.documentElement.style.setProperty("--bg", t.bg);
+      document.documentElement.style.setProperty("--accent", t.accent);
+      document.documentElement.style.setProperty("--accent-2", t.accent2);
+      document.documentElement.style.setProperty("--accent-3", t.accent3);
+      document.documentElement.style.setProperty("--glow", t.glow);
+      currentColors = t.particles;
+      document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    // Toast + copy
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+    function copyText(txt, label) {
+      navigator.clipboard?.writeText(txt);
+      showToast(label || "Copied");
+    }
+
+    // Mailto composer
+    function sendMail(e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const subj = document.getElementById("subject").value.trim();
+      const msg = document.getElementById("message").value.trim();
+      const body = encodeURIComponent(`From: ${name}
+
+${msg}`);
+      const mailto = `mailto:zrawvibe@gmail.com?subject=${encodeURIComponent("[ZRAWVIBE] " + subj)}&body=${body}`;
+      window.location.href = mailto;
+      document.getElementById("formStatus").textContent = "Opened mail app -> zrawvibe@gmail.com";
+      showToast("Opening email client");
+    }
+
+    // Spotlight
+    const spot = document.getElementById("spotlight");
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    window.addEventListener("mousemove", (e) => {
+      mx = e.clientX; my = e.clientY;
+      spot.style.left = mx + "px"; spot.style.top = my + "px";
+    });
+
+    // Reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("visible"); });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    // Canvas embers + waves
+    const canvas = document.getElementById("cosmos");
+    const ctx = canvas.getContext("2d");
+    let W, H;
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const embers = Array.from({ length: 115 }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + 0.6,
+      vy: -(Math.random() * 0.8 + 0.25), vx: (Math.random() - 0.5) * 0.45,
+      a: Math.random() * 0.7 + 0.2, ci: Math.floor(Math.random() * 4)
+    }));
+    const waves = [];
+    document.getElementById("pulseBtn").addEventListener("click", () => {
+      waves.push({ x: W * 0.5, y: H * 0.5, r: 20, alpha: 0.85 });
+    });
+
+    let t = 0;
+    function animate() {
+      t += 0.01;
+      ctx.clearRect(0, 0, W, H);
+      const g1 = ctx.createRadialGradient(W*0.25+Math.sin(t*0.7)*90, H*0.28+Math.cos(t*0.5)*60, 20, W*0.25, H*0.28, W*0.45);
+      g1.addColorStop(0, currentColors[0]+"28"); g1.addColorStop(1, "transparent");
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(W*0.78+Math.cos(t*0.6)*80, H*0.68+Math.sin(t*0.8)*70, 20, W*0.78, H*0.68, W*0.42);
+      g2.addColorStop(0, currentColors[1]+"22"); g2.addColorStop(1, "transparent");
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+      for (let i = waves.length - 1; i >= 0; i--) {
+        const wv = waves[i]; wv.r += 14; wv.alpha -= 0.014;
+        ctx.strokeStyle = currentColors[1]; ctx.globalAlpha = Math.max(0, wv.alpha); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(wv.x, wv.y, wv.r, 0, Math.PI * 2); ctx.stroke();
+        if (wv.alpha <= 0) waves.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+
+      for (const p of embers) {
+        p.x += p.vx + (mx - W / 2) * 0.00018; p.y += p.vy;
+        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+        if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+        ctx.fillStyle = currentColors[p.ci];
+        ctx.globalAlpha = p.a * (0.65 + 0.35 * Math.sin(t * 2 + p.x));
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
